@@ -63,11 +63,18 @@ st.markdown(
         padding-bottom: 0.75rem;
         max-width: 520px;
       }
-      header[data-testid="stHeader"] {
-        background: transparent;
-      }
-      #MainMenu, footer {
-        visibility: hidden;
+      header[data-testid="stHeader"],
+      [data-testid="stToolbar"],
+      [data-testid="stHeaderActionElements"],
+      [data-testid="stAppDeployButton"],
+      [data-testid="stDecoration"],
+      [data-testid="stStatusWidget"],
+      .stDeployButton,
+      #GithubIcon,
+      #MainMenu,
+      footer {
+        display: none !important;
+        visibility: hidden !important;
       }
     </style>
     """,
