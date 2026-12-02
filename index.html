@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatGPT — Smart Voice Notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" aria-label="ChatGPT Mobile App">
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Mobile OS Status Bar -->
+      <div class="os-statusbar">
+        <span class="os-time" id="istClock">09:14 IST</span>
+        <div class="os-notch" aria-hidden="true"></div>
+        <div class="os-icons">
+          <span class="os-route-badge" id="osAudioBadge" title="Active Audio Output">Speaker</span>
+          <span class="os-signal">4G</span>
+          <span class="os-battery">84%</span>
+        </div>
+      </div>
+
+      <!-- ChatGPT Mobile Header -->
+      <header class="cgpt-header">
+        <button class="icon-btn" id="btnToggleHistory" type="button" title="Chats &amp; Voice Settings" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="15" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+        <div class="cgpt-title-group">
+          <span class="cgpt-model">ChatGPT 4o</span>
+          <span class="cgpt-locale-chip">en-IN / Hinglish</span>
+        </div>
+        <button class="icon-btn" id="btnNewChat" type="button" title="New Chat" aria-label="New Chat">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Slide-over Chats & Voice Preferences Drawer -->
+      <aside class="phone-drawer hidden" id="phoneDrawer" aria-label="Chats and Voice Settings">
+        <div class="drawer-header">
+          <span>Chats &amp; Voice</span>
+          <button class="icon-btn sm" id="btnCloseDrawer" type="button" aria-label="Close drawer">&times;</button>
+        </div>
+
+        <div class="drawer-section-label">Sample Conversations</div>
+        <div class="drawer-list">
+          <button class="drawer-item" data-preset="aarav-sprint" type="button">
+            <strong>Sprint Delivery Email (Hinglish)</strong>
+            <span>Drafting update · Speaker silent</span>
+          </button>
+          <button class="drawer-item" data-preset="priya-interview" type="button">
+            <strong>PM Case Prep: Zomato ETA Drop</strong>
+            <span>Commute prep · Earphones auto-TTS</span>
+          </button>
+          <button class="drawer-item" data-preset="aarav-debug" type="button">
+            <strong>UPI Webhook Retry Debugging</strong>
+            <span>Office desk · Quiet</span>
+          </button>
+          <button class="drawer-item" data-preset="priya-research" type="button">
+            <strong>Quick Research: ONDC Hyperlocal</strong>
+            <span>Wired headset · Auto-TTS</span>
+          </button>
+        </div>
+
+        <div class="drawer-settings">
+          <div class="drawer-section-label">Voice &amp; Audio Preferences</div>
+
+          <label class="drawer-field">
+            <span>Speech Input</span>
+            <select id="asrModeSelect" class="drawer-select">
+              <option value="live" selected>Live Microphone (en-IN)</option>
+              <option value="demo">Hinglish Demo Stream (No Mic)</option>
+            </select>
+          </label>
+
+          <label class="drawer-field" id="demoSampleField">
+            <span>Demo Voice Phrase</span>
+            <select id="demoSampleSelect" class="drawer-select">
+              <option value="sprint">Sprint delivery 2 days shift hoga (PayTM)</option>
+              <option value="interview">Zomato delivery ETA drop framework</option>
+              <option value="upi">Razorpay UPI webhook timeout debug</option>
+              <option value="learning">Kubernetes pod eviction examples</option>
+            </select>
+          </label>
+
+          <label class="drawer-field">
+            <span>Audio Output Device</span>
+            <select id="audioRouteSelect" class="drawer-select">
+              <option value="speaker">Phone Speaker (Silent reply)</option>
+              <option value="bluetooth_a2dp">Bluetooth Earbuds (Auto-TTS)</option>
+              <option value="wired_headset">Wired Headset (Auto-TTS)</option>
+            </select>
+          </label>
+
+          <label class="drawer-field">
+            <span>Environment Noise</span>
+            <select id="ambientNoiseSelect" class="drawer-select">
+              <option value="42">Quiet Room / Office (42 dB)</option>
+              <option value="68" selected>Street Traffic / Metro (68 dB)</option>
+              <option value="74">Moving Cab / Auto (74 dB)</option>
+            </select>
+          </label>
+
+          <button class="drawer-reset-btn" id="btnResetProfile" type="button">Reset Voice History</button>
+        </div>
+      </aside>
+
+      <!-- Chat Thread -->
+      <div class="chat-scroll" id="chatScroll" role="log" aria-live="polite">
+        <!-- Messages rendered dynamically -->
+      </div>
+
+      <!-- Bottom Interactive Composer Area -->
+      <div class="composer-dock">
+        <div class="mic-status-toast hidden" id="micStatusToast" role="status"></div>
+
+        <!-- Contextual Re-Engagement Nudge Pill -->
+        <div class="nudge-pill hidden" id="nudgePill" role="status">
+          <button class="nudge-main" id="btnNudgeTry" type="button">
+            <span class="nudge-spark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </span>
+            <span class="nudge-copy">
+              <strong id="nudgeTitle">Long prompt?</strong>
+              <span id="nudgeSubtitle">Hold mic to speak in English or Hinglish — noise filtered</span>
+            </span>
+          </button>
+          <button class="nudge-dismiss" id="btnNudgeDismiss" type="button" title="Dismiss nudge" aria-label="Dismiss nudge">&times;</button>
+        </div>
+
+        <!-- Pre-Send Trust Review & 1-Tap Word Fix -->
+        <section class="review-card hidden" id="reviewCard" aria-label="Review Voice Prompt">
+          <div class="review-header">
+            <span class="review-title">Review voice prompt <small>(Tap amber word or edit)</small></span>
+            <button class="polish-chip-btn" id="btnPolishEnglish" type="button" title="Convert Hinglish to clean professional English">Polish to English</button>
+          </div>
+
+          <div class="countdown-banner hidden" id="autoSendCountdownBar">
+            <span>Auto-sending in <strong id="autoSendRingText">2.5s</strong>...</span>
+            <button class="mini-btn" id="btnPauseCountdown" type="button">Pause &amp; Edit</button>
+          </div>
+
+          <div class="graduation-banner hidden" id="graduationBanner">
+            <span>5 clean voice prompts! Enable Instant Send on Release?</span>
+            <div class="graduation-actions">
+              <button class="mini-btn" id="btnGradEnable" type="button">Enable</button>
+              <button class="mini-btn" id="btnGradDismiss" type="button">Later</button>
+            </div>
+          </div>
+
+          <div class="review-transcript-box" id="reviewTranscriptBox" contenteditable="true" spellcheck="false" aria-label="Editable voice transcript"></div>
+
+          <div class="suggestions-bar hidden" id="suggestionsBar">
+            <span class="suggestions-label" id="suggestionsLabel">Suggestions:</span>
+            <div class="suggestion-chips" id="suggestionChips"></div>
+          </div>
+
+          <div class="review-actions">
+            <button class="review-trash-btn" id="btnReviewDiscard" type="button" title="Discard transcript" aria-label="Discard voice prompt">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+            </button>
+            <button class="review-append-btn" id="btnSpeakMore" type="button">
+              <span>+ Speak more</span>
+            </button>
+            <button class="review-send-btn" id="btnReviewSend" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Send</span>
+            </button>
+          </div>
+
+          <div class="review-toggles-row">
+            <label class="autosend-toggle">
+              <input type="checkbox" id="chkAutoSend" />
+              <span>Instant send when confident</span>
+            </label>
+            <label class="autosend-toggle">
+              <input type="checkbox" id="chkCountdownRing" />
+              <span>2.5s auto-send ring</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Active Recording Bar -->
+        <section class="recording-overlay hidden" id="recordingOverlay" aria-label="Active Voice Recording">
+          <div class="noise-shield-row">
+            <div class="noise-badge hidden" id="noiseShieldBadge">
+              <span class="shield-check">&#10003;</span>
+              <span>Background noise filtered</span>
+            </div>
+            <div class="stream-mode-badge" id="streamModeBadge">Listening...</div>
+          </div>
+
+          <div class="live-caption-box" id="liveCaptionBox">
+            <span class="caption-placeholder">Listening... speak naturally in English or Hinglish</span>
+          </div>
+
+          <div class="recording-controls-row">
+            <div class="rec-timer-wrap">
+              <span class="rec-dot"></span>
+              <span class="rec-timer" id="recTimer">0:00</span>
+            </div>
+
+            <div class="waveform" id="waveform" aria-hidden="true"></div>
+
+            <div class="slide-cancel-hint" id="slideCancelHint">&lsaquo;&lsaquo; Slide to cancel</div>
+
+            <div class="locked-controls hidden" id="lockedControls">
+              <button class="lock-cancel-btn" id="btnLockCancel" type="button">Cancel</button>
+              <button class="lock-done-btn" id="btnLockDone" type="button">Done</button>
+            </div>
+          </div>
+
+          <div class="lock-indicator" id="lockIndicator">
+            <span>LOCK &#8963;</span>
+          </div>
+        </section>
+
+        <!-- Standard Composer Pill -->
+        <div class="composer-bar" id="composerBar">
+          <textarea
+            id="composerInput"
+            class="composer-input"
+            rows="1"
+            placeholder="Message ChatGPT (or hold mic)..."
+            aria-label="Message ChatGPT"
+          ></textarea>
+
+          <button class="send-text-btn hidden" id="btnTextSend" type="button" title="Send message" aria-label="Send text message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+
+          <button
+            class="voice-pill-btn"
+            id="btnVoicePill"
+            type="button"
+            title="Hold to speak · Slide up to lock · Slide left to cancel"
+            aria-label="Hold to speak voice note"
+          >
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="gesture-helper-strip">
+          <span>Tap or hold mic to speak</span>
+          <span>&middot;</span>
+          <span>Slide left to cancel</span>
+          <span>&middot;</span>
+          <button class="inline-link-btn" id="btnTapLockQuick" type="button">Hands-free lock</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

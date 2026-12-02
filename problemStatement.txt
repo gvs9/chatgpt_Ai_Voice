@@ -1,0 +1,167 @@
+================================================================================
+PROBLEM STATEMENT & PRODUCT SPECIFICATION SUMMARY
+Project: ChatGPT Smart Voice Notes (India Mobile Voice Adoption)
+================================================================================
+
+1. CONCISE PROBLEM STATEMENT (From Problem Framing Canvas)
+--------------------------------------------------------------------------------
+"Working professionals know ChatGPT has voice — 62% have tried it — but
+inconsistent accuracy, noise sensitivity, and zero re-engagement nudge mean
+voice never becomes a default habit, even during commuting and multitasking
+moments where it should naturally beat typing."
+
+
+2. DETAILED PROBLEM DEFINITION
+--------------------------------------------------------------------------------
+Target Segment:
+- Urban and Tier-1 / Tier-2 working professionals (77% of surveyed users, 20/26)
+  and job seekers (23%, 6/26) in India, aged 22–35.
+- 69% use ChatGPT on mobile; 58% use ChatGPT multiple times per day.
+- Addressable market in India: 700M+ smartphone users; 45M–60M urban knowledge
+  workers and active job seekers using AI productivity tools regularly,
+  laying groundwork for a 300M+ voice-first TAM expansion.
+- Primary ChatGPT use cases: Learning & Upskilling (23%), Quick Research (23%),
+  Coding & Tech Queries (23%), Brainstorming (15%), Drafting Emails (12%), and
+  Interview Prep (4%).
+
+Core Behavioral Paradox & Friction:
+- 88% of respondents already use voice input regularly on other apps:
+  WhatsApp voice notes (38%; 250M+ India users), Google Assistant/Search (31%),
+  YouTube voice search (12%), and keyboard mic (8%). Only 12% use no voice apps.
+- 62% of surveyed users (16 of 26) have tried ChatGPT voice input (38% use it
+  regularly, 23% tried once or twice, 38% never tried).
+- Yet among those who tried ChatGPT voice, 50% reverted permanently to typing
+  ("worked okay, prefer typing"), 13% said it didn't work well, and 0% treat
+  voice as their default input.
+- Voice is treated purely as an emergency fallback ("whenever I was not ready
+  to type or not able to type") rather than a primary daily input habit.
+
+Root Causes of Reversion & Non-Trial:
+1. Accuracy & Ambient Noise Distrust:
+   - Inconsistent speech recognition in noisy Indian environments (traffic,
+     metro stations, moving cabs, open offices) and poor recognition of
+     Indian-English accents and code-switched Hinglish.
+   - 13% of tryers explicitly reported voice didn't work well; accuracy &
+     noise are the #1 qualitative blockers.
+2. Social & Privacy Friction:
+   - 20% of non-tryers cite social awkwardness and 10% cite feeling
+     unprofessional speaking aloud around colleagues (interviews confirmed:
+     the office is a strict "no-voice zone"), alongside fear of unexpected
+     loudspeaker audio output in public spaces.
+3. Zero Contextual Re-Engagement & Weak Discoverability:
+   - 30% of non-tryers assume typing is faster; 10% did not know voice
+     existed; 10% already use Google Gemini instead.
+   - The ChatGPT mic icon is visually subdued with no onboarding, no smart
+     TTS pairing, and zero contextual in-app nudges during high-friction
+     mobile moments: multitasking (31%), being in a rush (19%), and
+     commuting (12%) — totaling 62% of high-friction mobile moments.
+
+
+3. WHY SOLVING THIS NOW MATTERS (BUSINESS & COMPETITIVE URGENCY)
+--------------------------------------------------------------------------------
+- Engagement & Retention Lift: Voice sessions are 2–3x longer than text
+  sessions, driving deeper retention and higher DAU.
+- Monetization Impact: High-engagement voice users are 40% more likely to
+  convert to ChatGPT Plus.
+- Market Expansion: Closing the voice trust and friction gap unlocks India's
+  300M+ voice-first TAM (65% vernacular preference, 40% YoY voice search
+  growth).
+- Competitive Pressure:
+  * Google Gemini offers full-duplex interrupt/resume with native Hindi
+    support (already capturing 10% of surveyed ChatGPT voice non-tryers).
+  * WhatsApp Meta AI leverages inline voice notes with zero learning curve.
+  * Perplexity AI auto-triggers TTS responses for hands-free voice search.
+
+
+4. TARGET PERSONAS
+--------------------------------------------------------------------------------
+- Persona 1 — Aarav (27, Software Engineer in Bengaluru — "The Lapsed Tryer"):
+  Uses ChatGPT mobile 5–6x/day for tech research, debugging, and Slack/email
+  drafting; uses WhatsApp voice notes daily. Tried ChatGPT voice once outside
+  a metro station; traffic garbled a technical Hinglish query, felt awkward
+  speaking in an open office, reverted to typing, and hasn't used voice in
+  3 months. Needs fast multi-sentence capture without mangled transcripts or
+  public speaker audio.
+- Persona 2 — Priya (24, Product/Analyst Job Seeker in Pune — "The Rush-Hour
+  Multitasker"):
+  Uses ChatGPT during a 45-minute cab/bus commute for interview prep and case
+  brainstorming; heavy Google Assistant and YouTube voice user. Struggles
+  typing one-handed with frequent backspaces in moving cabs, assumes typing is
+  faster, and needs a timely nudge, reliable Hinglish transcription, and
+  automatic hands-free TTS only when Bluetooth earphones are connected.
+
+
+5. PRIORITY-ORDERED GOALS & TARGET METRICS (60 DAYS POST-LAUNCH)
+--------------------------------------------------------------------------------
+Goals:
+- P0: Re-engage Lapsed Voice Tryers & Build Input Trust (convert 50% lapsed
+      tryers into repeat weekly voice users via reliable live transcript
+      verification and noise resilience).
+- P0 (North Star): Increase % of mobile ChatGPT sessions using voice input
+      among Indian professionals and job seekers during multitasking, rush,
+      and commute moments (+35% relative lift over control, e.g., ~8% -> >=10.8%).
+- P1: Eliminate Social & Privacy Friction (prevent accidental public speaker
+      playback; enable comfortable quick voice use in semi-public/commute).
+- P2: Drive Deeper Engagement & Plus Conversion Readiness (>=2.0x turns vs.
+      text sessions; +10% Plus paywall click-through).
+
+Key Functional, Non-Functional & Guardrail Targets:
+- Voice Discoverability & Nudge CTR: >=45% of nudged lapsed tryers re-try
+  voice within 14 days.
+- Voice Prompt Completion Rate: >=80% of initiated recordings sent (not
+  cancelled mid-record or discarded in review).
+- W2 Voice Retention Rate: >=42% W2 retention (closing gap from 38% regular
+  to 55%+ among tryers).
+- Indian-English / Hinglish Accuracy: <=12% prompts requiring manual text
+  edits; <10% WER on Hinglish test set.
+- Transcription Latency: <=600 ms P95 (button release to finalized transcript
+  in composer) on Indian 4G networks (<300 ms interim streaming).
+- Friction Guardrail: <15% permanent nudge mute rate; <1% uninstall/session
+  drop increase.
+- Core UX Guardrail: Zero regression (<1% variance) on text composer latency
+  and overall message send volume.
+
+
+6. CHOSEN SOLUTION: "CHATGPT SMART VOICE NOTES" (DIRECTION A)
+--------------------------------------------------------------------------------
+Core Capabilities:
+1. WhatsApp-Style Voice Note Pill: Prominent 48x48 dp circular mic button in
+   the primary chat composer supporting Hold-to-Speak, Slide-Up-to-Lock, and
+   Slide-Left-to-Cancel, while preserving any existing typed text draft.
+2. Adaptive Client-Side Noise Shield: Lightweight on-device noise suppression
+   (RNNoise / WebRTC NS + VAD) flagging noise_filter_active = true and showing
+   a "Background noise filtered" trust badge when ambient >55 dB or SNR <12 dB.
+3. Live Streaming Hinglish & Indian-English Captions + 1-Tap Pre-Send Review:
+   Real-time <300 ms streaming captions routed to en-IN / Hinglish ASR;
+   Pre-Send Trust Review card appears when any token confidence <0.85 or for
+   the user's first 5 voice prompts, offering amber-underlined low-confidence
+   words with top-3 N-best 1-tap phonetic replacement chips, "+ Speak more"
+   append, Trash discard, and optional "Auto-send when accuracy is high".
+4. Context-Aware Moment Nudges (Client-Side State Machine):
+   Eligible when user_voice_count_14d == 0 AND nudge_dismiss_count < 2 AND
+   days_since_last_nudge >= 7 (capped at 1/week, auto-muted after 2 dismisses).
+   Fires only when:
+   (a) composer_char_count >= 100 within 30s, OR
+   (b) backspace_count >= 6 within 15s, OR
+   (c) bluetooth_audio_connected == true during commute windows
+       (07:30–10:30 / 17:30–21:00 IST).
+5. Office-Safe Privacy Audio Routing + Lightweight Feedback Loop:
+   Queries native OS audio output route on submission:
+   - Earphones / Bluetooth / Wired Headset -> text + auto_tts_stream (with
+     Pause/Mute control).
+   - Phone Speaker Only -> silent text_only + subtle manual "Listen" CTA
+     (never blasts unexpected audio in public).
+   Post-turn inline feedback ("Caught your voice clearly? Yes / No" with
+   accent / noise / slow tags) collects continuous quality telemetry.
+
+
+7. EXPLICIT NON-GOALS (V1 SCOPE BOUNDARIES)
+--------------------------------------------------------------------------------
+- No full regional vernacular language infrastructure (Tamil, Telugu, Bengali,
+  Marathi, etc.) in v1; strictly Indian English + code-switched Hinglish.
+- No full-screen Full-Duplex Conversational Call redesign (deferred Phase 2).
+- No Desktop/Web voice focus (69% of target segment uses ChatGPT on mobile).
+- No gamification streaks or social leaderboards (risks feeling unprofessional
+  for 22–35 working professionals).
+- No >150 MB offline on-device speech recognition binary bloat.
+================================================================================
